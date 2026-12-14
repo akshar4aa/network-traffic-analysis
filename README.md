@@ -30,37 +30,35 @@ Display filter:
 icmp
 ```
 
-The capture showed ICMP Echo Request and Echo Reply traffic between the WARP virtual interface and the ping destination.
-
 ### 2. DNS Query and Response Analysis
-Captured DNS traffic on the Cloudflare WARP interface. The packet list included A and AAAA queries and responses, demonstrating both IPv4 and IPv6 name resolution.
+Captured DNS traffic on the Cloudflare WARP interface, including A and AAAA queries and responses.
 
 Display filter:
 ```wireshark
 dns
 ```
 
-The capture showed DNS query and response packets between the WARP interface and its resolver. Domain names and addresses should be reviewed and redacted in any screenshots shared publicly.
+The observed DNS packet list showed query and response traffic over UDP, including a response using source port 53. Domain names and addresses are intentionally omitted from this summary.
 
 ### 3. TCP Connection Analysis
-Used SYN and SYN-ACK display filters to inspect TCP connection setup traffic, including connections to destination port 443. Also inspected ACK-bearing packets without SYN flags or TCP payload.
+Used SYN and SYN-ACK display filters to inspect TCP connection setup traffic, including connections to destination port 443. Also inspected ACK-bearing packets.
 
-SYN (initial connection request):
+Initial SYN packets:
 ```wireshark
 tcp.flags.syn == 1 && tcp.flags.ack == 0
 ```
 
-SYN-ACK (server acknowledgement):
+SYN-ACK packets:
 ```wireshark
 tcp.flags.syn == 1 && tcp.flags.ack == 1
 ```
 
-ACK-bearing packets without SYN or payload:
+ACK-bearing packets without SYN flags or TCP payload:
 ```wireshark
 tcp.flags.ack == 1 && tcp.flags.syn == 0 && tcp.len == 0
 ```
 
-**Note:** The last filter can also match packets such as FIN-ACK, and its results may include acknowledgements from many TCP conversations. Correlate packets within the same TCP stream before claiming that a particular SYN, SYN-ACK, and ACK form one complete handshake.
+**Note:** The ACK filter can include acknowledgements from many TCP conversations, including keep-alive and FIN-ACK packets. Correlate packets within the same TCP stream before claiming that a particular SYN, SYN-ACK, and final ACK form one complete handshake.
 
 ## Key Learnings
 - Capturing live traffic on the correct network interface.
@@ -70,16 +68,27 @@ tcp.flags.ack == 1 && tcp.flags.syn == 0 && tcp.len == 0
 - Interpreting DNS A and AAAA queries and responses.
 - Understanding the purpose of SYN, SYN-ACK, and ACK in TCP connection establishment.
 
+## Documentation
+- [Detailed project report](documentation/project-report.md)
+- [Analysis notes](documentation/analysis-notes.md)
+- [Screenshot folder guidance](screenshots/README.md)
+- [Capture privacy guidance](captures/README.md)
+
 ## Repository Structure
 ```text
 network-traffic-analysis/
 ├── README.md
 ├── screenshots/
+│   └── README.md
 ├── captures/
+│   └── README.md
 └── documentation/
+    ├── analysis-notes.md
+    └── project-report.md
 ```
 
-Add your own sanitized screenshots and analysis notes to the folders above. Do not upload raw packet captures until you have reviewed them for personal DNS queries, internal addresses, hostnames, and other private network details.
+## Privacy and Responsible Sharing
+Packet captures can expose DNS history, internal addresses, hostnames, and other connection metadata. Review and sanitize captures before sharing. This repository currently contains explanatory documentation and folder guidance, not raw packet dumps.
 
 ## Reproducing the Exercises
 1. Install and open Wireshark.
