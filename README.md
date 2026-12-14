@@ -72,7 +72,10 @@ tcp.flags.ack == 1 && tcp.flags.syn == 0 && tcp.len == 0
 - [Detailed project report](documentation/project-report.md)
 - [Analysis notes](documentation/analysis-notes.md)
 - [Screenshot folder guidance](screenshots/README.md)
-- [Capture privacy guidance](captures/README.md)
+- [Capture folder guide](captures/README.md)
+- [Capture workflow](captures/capture-workflow.md)
+- [Capture session log](captures/capture-session-log.md)
+- [Wireshark display filters](captures/display-filters.txt)
 
 ## Repository Structure
 ```text
@@ -81,14 +84,17 @@ network-traffic-analysis/
 ├── screenshots/
 │   └── README.md
 ├── captures/
-│   └── README.md
+│   ├── README.md
+│   ├── capture-workflow.md
+│   ├── capture-session-log.md
+│   └── display-filters.txt
 └── documentation/
     ├── analysis-notes.md
     └── project-report.md
 ```
 
 ## Privacy and Responsible Sharing
-Packet captures can expose DNS history, internal addresses, hostnames, and other connection metadata. Review and sanitize captures before sharing. This repository currently contains explanatory documentation and folder guidance, not raw packet dumps.
+Packet captures can expose DNS history, internal addresses, hostnames, and other connection metadata. Review and sanitize captures before sharing. The captures folder contains the repeatable capture workflow, session observations, and display-filter reference. Raw packet dumps are not included.
 
 ## Reproducing the Exercises
 1. Install and open Wireshark.
