@@ -7,7 +7,7 @@ A hands-on networking fundamentals project using Wireshark to capture and inspec
 - Observe packet-level network communication.
 - Inspect ICMP echo requests and replies.
 - Analyze DNS queries and responses.
-- Examine TCP connection setup flags (SYN and SYN-ACK) and ACK traffic.
+- Examine TCP connection setup flags (SYN and SYN-ACK) and ACK-bearing traffic.
 - Practice Wireshark display filters and packet-detail inspection.
 
 ## Tools and Technologies
@@ -30,20 +30,20 @@ Display filter:
 icmp
 ```
 
-Observed source and destination addresses on the WARP interface included `172.16.0.2` and `8.8.8.8`.
+The capture showed ICMP Echo Request and Echo Reply traffic between the WARP virtual interface and the ping destination.
 
 ### 2. DNS Query and Response Analysis
-Captured DNS traffic on the Cloudflare WARP interface. The packet list included A and AAAA queries and responses for domains such as `chatgpt.com`, `beacons.gcp.gvt2.com`, and `client.wns.windows.com`.
+Captured DNS traffic on the Cloudflare WARP interface. The packet list included A and AAAA queries and responses, demonstrating both IPv4 and IPv6 name resolution.
 
 Display filter:
 ```wireshark
 dns
 ```
 
-The observed DNS resolver address was `162.159.36.1`. DNS responses included IPv4 and IPv6 records.
+The capture showed DNS query and response packets between the WARP interface and its resolver. Domain names and addresses should be reviewed and redacted in any screenshots shared publicly.
 
 ### 3. TCP Connection Analysis
-Used SYN and SYN-ACK display filters to inspect TCP connection setup traffic, including connections to destination port 443. Also inspected pure ACK packets.
+Used SYN and SYN-ACK display filters to inspect TCP connection setup traffic, including connections to destination port 443. Also inspected ACK-bearing packets without SYN flags or TCP payload.
 
 SYN (initial connection request):
 ```wireshark
@@ -55,12 +55,12 @@ SYN-ACK (server acknowledgement):
 tcp.flags.syn == 1 && tcp.flags.ack == 1
 ```
 
-Pure ACK packets without TCP payload:
+ACK-bearing packets without SYN or payload:
 ```wireshark
 tcp.flags.ack == 1 && tcp.flags.syn == 0 && tcp.len == 0
 ```
 
-**Note:** The captures show SYN, SYN-ACK, and ACK packets, but the ACK filter can include acknowledgements from many TCP conversations. A specific three-packet handshake should be correlated using the same stream/connection before claiming that all three packets belong to one handshake.
+**Note:** The last filter can also match packets such as FIN-ACK, and its results may include acknowledgements from many TCP conversations. Correlate packets within the same TCP stream before claiming that a particular SYN, SYN-ACK, and ACK form one complete handshake.
 
 ## Key Learnings
 - Capturing live traffic on the correct network interface.
